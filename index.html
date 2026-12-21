@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* Plan: pantalla completa. Un mar nocturno que solo se ve donde llega la luz del farol. HUD fino arriba, paneles centrados. Juego de una sola ambientación oscura, por decisión de diseño. */
+/* Plan: pantalla completa. Un mar nocturno que solo se ve donde llega la luz del faro. HUD fino arriba, paneles centrados. Juego de una sola ambientación oscura, por decisión de diseño. */
 :root{
   --abyss:#05131a; --deep:#0a2430; --tide:#18505e; --lamp:#ffc857; --lamp-ink:#2b1c00;
   --foam:#e9f3f0; --mute:#8fb0b6; --coral:#ff6a55; --kelp:#5fe0a8; --pearl:#a9e4ff;
@@ -142,10 +142,10 @@ p{margin:0;color:var(--mute);max-width:46ch}
     <button id="pauseBtn" data-a="pause" aria-label="Pausa">II</button>
   </div>
   <div class="overlay on" id="ovMenu"><div class="panel menu">
-    <h1>Guardián<br>del <em>farol</em></h1>
-    <p>La noche dura siete minutos. Las criaturas del mar suben a la costa y tu farol es lo único que las frena. Resiste hasta el amanecer.</p>
+    <h1>Guardián<br>del <em>faro</em></h1>
+    <p>La noche dura siete minutos. Las criaturas del mar suben a la costa y tu faro es lo único que las frena. Resiste hasta el amanecer.</p>
     <div class="grp"><small class="lab">Jugar en</small><div class="seg" role="group" aria-label="Dispositivo"><button class="segb" data-a="dev" data-v="pc" aria-pressed="true">Ordenador</button><button class="segb" data-a="dev" data-v="mov" aria-pressed="false">Móvil</button></div></div>
-    <div class="row2"><button class="btn lg" data-a="start">Encender el farol</button><button class="btn alt" data-a="shop">Taller del faro</button></div>
+    <div class="row2"><button class="btn lg" data-a="start">Encender el faro</button><button class="btn alt" data-a="shop">Taller del faro</button></div>
     <div class="stats" id="menuStats"></div>
     <div class="credit">Un juego de <b>Antonio Patiño Sánchez</b></div>
   </div></div>
@@ -183,7 +183,7 @@ if(window.ResizeObserver)new ResizeObserver(resize).observe(cv);
 resize();
 
 /* ---------- progreso guardado ---------- */
-const KEY='guardian-farol-v1';
+const KEY='guardian-faro-v1';
 let save={perlas:0,up:{},best:{time:0,kills:0,wins:0,runs:0}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){save.perlas=o.perlas|0;save.up=o.up||{};Object.assign(save.best,o.best||{})}}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
@@ -261,7 +261,7 @@ const svg=(n,s)=>`<svg viewBox="0 0 24 24" width="${s||28}" height="${s||28}" fi
 const rep=t=>[t,t,t,t,t];
 const ITEMS={
  harpoon:{t:'w',n:'Arpón',d:['Lanza un arpón al enemigo más cercano.','Lanza 2 arpones a la vez.','Más daño. Cada arpón atraviesa un enemigo más.','Lanza 3 arpones a la vez.','4 arpones, mucho más daño y perforación.']},
- beam:{t:'w',n:'Haz del farol',d:['Un haz de luz gira a tu alrededor y quema lo que toca.','Haz más largo y más ancho.','Un segundo haz.','Más daño y más alcance.','Tres haces giratorios.']},
+ beam:{t:'w',n:'Haz del faro',d:['Un haz de luz gira a tu alrededor y quema lo que toca.','Haz más largo y más ancho.','Un segundo haz.','Más daño y más alcance.','Tres haces giratorios.']},
  flare:{t:'w',n:'Bengala',d:['Lanza una bengala que arde en el suelo.','Fuego más ancho y duradero.','Lanzas dos bengalas.','Más daño y más tiempo de fuego.','Tres bengalas y un fuego enorme.']},
  buoy:{t:'w',n:'Boyas',d:['Dos boyas giran a tu alrededor y golpean fuerte.','Tres boyas.','Órbita mayor y más daño.','Cuatro boyas.','Cinco boyas con golpes muy fuertes.']},
  pulse:{t:'w',n:'Pulso de marea',d:['Una onda empuja y daña todo lo cercano.','Onda más grande y más frecuente.','También destruye proyectiles enemigos.','Más alcance y más daño.','Una onda enorme que lo arrasa todo.']},
@@ -1097,7 +1097,7 @@ function setDev(d){
   dev=d==='mov'?'mov':'pc';
   document.body.classList.toggle('touch',dev==='mov');
   document.querySelectorAll('.segb').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===dev)));
-  try{localStorage.setItem('guardian-farol-dev',dev)}catch(e){}
+  try{localStorage.setItem('guardian-faro-dev',dev)}catch(e){}
 }
 function renderControls(){
   $('#ctlTitle').textContent='Controles · '+(dev==='mov'?'móvil':'ordenador');
@@ -1146,7 +1146,7 @@ function endRun(win){
   save.perlas+=earn;save.best.runs++;if(win)save.best.wins++;
   save.best.time=Math.max(save.best.time,Math.floor(g.t));save.best.kills=Math.max(save.best.kills,g.kills);persist();
   $('#endTitle').textContent=win?'Amanece en la costa':'La marea te reclamó';
-  $('#endText').textContent=win?'El Leviatán se hunde y la luz limpia el horizonte. El faro sigue encendido gracias a ti.':'El farol se apaga esta noche. Gasta tus perlas en el taller y vuelve a encenderlo.';
+  $('#endText').textContent=win?'El Leviatán se hunde y la luz limpia el horizonte. El faro sigue encendido gracias a ti.':'El faro se apaga esta noche. Gasta tus perlas en el taller y vuelve a encenderlo.';
   $('#endPerlas').textContent='+'+earn+' perlas';
   $('#endStats').innerHTML=`<span>Tiempo <b>${mmss(g.t)}</b></span><span>Bajas <b>${g.kills}</b></span><span>Nivel <b>${g.lvl}</b></span>`;
   show('ovEnd');sfx(win?'win':'lose');
@@ -1230,7 +1230,7 @@ E.dashBtn.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefaul
 window.addEventListener('blur',pause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 {let d=(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)?'mov':'pc';
-try{const sv=localStorage.getItem('guardian-farol-dev');if(sv==='pc'||sv==='mov')d=sv}catch(e){}
+try{const sv=localStorage.getItem('guardian-faro-dev');if(sv==='pc'||sv==='mov')d=sv}catch(e){}
 setDev(d)}
 
 /* ---------- bucle ---------- */
