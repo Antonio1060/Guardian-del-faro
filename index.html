@@ -310,6 +310,12 @@ body.menus #acct{display:flex}
   <div class="overlay" id="ovShop"><div class="panel"><h2>Taller del faro</h2><div class="stats"><span>Perlas <b id="shopPerlas"></b></span></div><div class="list" id="shopList"></div><div class="row2"><button class="btn alt" data-a="menu">Volver</button></div></div></div>
   <div class="overlay" id="ovEnd"><div class="panel c"><h2 id="endTitle"></h2><p id="endText"></p><div class="big" id="endPerlas"></div><div class="stats" id="endStats"></div><div id="mpRank"></div><div class="row2"><button class="btn" data-a="go">Otra vez</button><button class="btn alt" data-a="shop">Taller</button><button class="btn alt" data-a="menu">Inicio</button></div><div class="credit">Un juego de <b>Antonio Patiño Sánchez</b></div></div></div>
 </div>
+<script id="guard">
+(function(){var errs=[];function bar(t){var d=document.getElementById('gerr');if(!d){d=document.createElement('div');d.id='gerr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:10px 12px;border-radius:8px;background:#5a1410;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;max-height:40vh;overflow:auto';d.onclick=function(){d.remove()};document.body.appendChild(d)}d.textContent=t}
+window.addEventListener('error',function(e){errs.push((e.message||'error')+' (línea '+(e.lineno||'?')+')');if(window.__gdf!==1)bar('Error al cargar el juego:\n'+errs.join('\n')+'\n(toca para cerrar)')});
+setTimeout(function(){if(window.__gdf!==1)bar('El juego no ha terminado de cargar.\n'+(errs.join('\n')||'Sin errores: el archivo puede estar incompleto. Vuelve a subirlo entero.')+'\n(toca para cerrar)')},3500);
+})();
+</script>
 <script>
 (()=>{
 'use strict';
@@ -1630,13 +1636,3 @@ function lightMask(cx,cy){
   mctx.setTransform(sx,0,0,sy,0,0);mctx.globalCompositeOperation='destination-out';
   const X=v=>v-cx+W/2,Y=v=>v-cy+H/2;
   const hole=(x,y,r,al)=>{const gr=mctx.createRadialGradient(x,y,r*.15,x,y,r);gr.addColorStop(0,`rgba(0,0,0,${al})`);gr.addColorStop(1,'rgba(0,0,0,0)');mctx.fillStyle=gr;mctx.beginPath();mctx.arc(x,y,r,0,TAU);mctx.fill()};
-  const cn=(x,y,an,len,half)=>{const gr=mctx.createRadialGradient(x,y,0,x,y,len);gr.addColorStop(0,'rgba(0,0,0,.9)');gr.addColorStop(1,'rgba(0,0,0,.45)');mctx.fillStyle=gr;mctx.beginPath();mctx.moveTo(x,y);mctx.arc(x,y,len,an-half,an+half);mctx.closePath();mctx.fill()};
-  hole(X(p.x),Y(p.y),g.mut.blackout>0?85:200,.97);
-  if(g.mp)for(const id in g.mp.allies){const q=g.mp.allies[id];if(q.v)hole(X(q.x),Y(q.y),150,.9)}
-  hole(X(0),Y(0),270,.95);cn(X(0),Y(0),g.t*.7,760,.07);
-  if(g.beam)for(let i=0;i<g.beam.nb;i++)cn(X(p.x),Y(p.y),g.beamA+i*TAU/g.beam.nb,g.beam.len,g.beam.half);
-  for(const z of g.zn)hole(X(z.x),Y(z.y),z.r*1.7,.9);
-  for(const f of g.fl){const q=f.t/f.dur;hole(X(f.sx+(f.tx-f.sx)*q),Y(f.sy+(f.ty-f.sy)*q),70,.8)}
-  for(const b of g.buoys)hole(X(b[0]),Y(b[1]),50,.7);
-  for(const u of g.pu)hole(X(u.x),Y(u.y),u.r+60,.5);
-  for(const b of g.ep)hole(X(b.x)
