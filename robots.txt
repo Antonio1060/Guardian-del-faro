@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guardian-del-faro.vercel.app/sitemap.xml
